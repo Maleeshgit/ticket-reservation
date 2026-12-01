@@ -16,6 +16,8 @@ public interface ReservationRepository extends MongoRepository<Reservation, Stri
 
     List<Reservation> findByEventIdIn(Collection<String> eventIds);
 
+    List<Reservation> findByStatus(ReservationStatus status);
+
     boolean existsByEventId(String eventId);
 
     boolean existsByEventIdAndStatus(String eventId, ReservationStatus status);
